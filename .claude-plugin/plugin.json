@@ -1,0 +1,10 @@
+{
+  "name": "claude-fake-api",
+  "version": "0.1.0",
+  "description": "Local proxy that makes Anthropic SDK calls hit your Claude Code session instead of the real API. Uses your Max/Pro subscription, not API credits.",
+  "author": {
+    "name": "dishishshawn"
+  },
+  "homepage": "https://github.com/dishishshawn/claude-fake-api",
+  "license": "MIT"
+}

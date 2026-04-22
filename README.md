@@ -29,12 +29,14 @@ Unsupported requests return a clear `400` explaining what's missing.
 
 As a Claude Code plugin (recommended):
 
-```bash
-# From any project, inside a Claude Code session
-/plugin install dishishshawn/claude-fake-api
+```
+/plugin marketplace add dishishshawn/claude-fake-api
+/plugin install claude-fake-api@claude-fake-api
 ```
 
-Or clone and run standalone:
+The first time you run `/fake-api start`, the plugin will auto-install its npm dependencies (one-time, ~5 seconds).
+
+Or clone and run standalone (no Claude Code plugin system):
 
 ```bash
 git clone https://github.com/dishishshawn/claude-fake-api.git

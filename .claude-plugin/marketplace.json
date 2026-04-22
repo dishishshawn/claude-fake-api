@@ -1,0 +1,27 @@
+{
+  "name": "claude-fake-api",
+  "owner": {
+    "name": "dishishshawn",
+    "email": "shawnagarwal0@gmail.com",
+    "url": "https://github.com/dishishshawn"
+  },
+  "metadata": {
+    "description": "Local Anthropic API proxy plugin — route SDK calls through your Claude Max/Pro subscription.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "claude-fake-api",
+      "source": "./",
+      "description": "Fake Anthropic API on localhost — forwards /v1/messages to your Claude Code session via the Agent SDK. Zero API credit burn during local development.",
+      "version": "0.1.0",
+      "author": {
+        "name": "dishishshawn"
+      },
+      "homepage": "https://github.com/dishishshawn/claude-fake-api",
+      "license": "MIT",
+      "category": "development",
+      "keywords": ["anthropic", "api", "proxy", "local-dev", "testing"]
+    }
+  ]
+}

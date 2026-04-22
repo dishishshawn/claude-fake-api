@@ -1,14 +1,34 @@
 #!/usr/bin/env node
-import { spawn } from 'node:child_process';
-import { createWriteStream } from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
+import { createWriteStream, existsSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
-import { join, dirname } from 'node:path';
+import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeState, readState, clearState, isAlive, paths } from './lifecycle.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
+const PLUGIN_ROOT = resolve(__dirname, '..');
 const SERVER_PATH = join(__dirname, 'server.mjs');
 const LOG_FILE = join(paths.STATE_DIR, 'server.log');
+const SDK_MARKER = join(PLUGIN_ROOT, 'node_modules', '@anthropic-ai', 'claude-agent-sdk', 'package.json');
+
+function ensureDependencies() {
+  if (existsSync(SDK_MARKER)) return;
+  console.log('First run — installing plugin dependencies (this happens once)...');
+  const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+  const result = spawnSync(npmCmd, ['install', '--omit=dev', '--no-audit', '--no-fund', '--loglevel=error'], {
+    cwd: PLUGIN_ROOT,
+    stdio: 'inherit',
+    shell: process.platform === 'win32'
+  });
+  if (result.status !== 0) {
+    throw new Error(`npm install failed (exit ${result.status}). Run \`npm install\` manually in ${PLUGIN_ROOT}.`);
+  }
+  if (!existsSync(SDK_MARKER)) {
+    throw new Error(`Installed but SDK not found at ${SDK_MARKER}. Check ${PLUGIN_ROOT}/package.json.`);
+  }
+  console.log('Dependencies installed.');
+}
 
 async function startCommand() {
   const existing = await readState();
@@ -19,6 +39,7 @@ async function startCommand() {
   }
   if (existing) await clearState();
 
+  ensureDependencies();
   await mkdir(paths.STATE_DIR, { recursive: true });
   const logStream = createWriteStream(LOG_FILE, { flags: 'a' });
   await new Promise((r) => logStream.write(`\n--- start ${new Date().toISOString()} ---\n`, r));
